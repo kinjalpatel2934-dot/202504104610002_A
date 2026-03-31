@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title> List</title>
+    <style>
+        table {
+            border-collapse: collapse;
+            width: 60%;
+        }
+        th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: center;
+        }
+        th {
+            background-color: lightgray;
+        }
+    </style>
+</head>
+<body>
+
+<h2> List</h2>
+
+
+<form action="/add" method="post">
+    <input type="text" name="task" placeholder="Enter task" required>
+    <button type="submit">Add</button>
+</form>
+
+<br>
+
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Task</th>
+        <th>Edit</th>
+        <th>Delete</th>
+    </tr>
+
+    {% for task in tasks %}
+    <tr>
+        <td>{{ task[0] }}</td>
+        <td>{{ task[1] }}</td>
+        <td>
+            <a href="/edit/{{ task[0] }}">Edit</a>
+        </td>
+        <td>
+            <a href="/delete/{{ task[0] }}" onclick="return confirm('Are you sure?')">Delete</a>
+        </td>
+    </tr>
+    {% endfor %}
+
+</table>
+
+</body>
+</html>

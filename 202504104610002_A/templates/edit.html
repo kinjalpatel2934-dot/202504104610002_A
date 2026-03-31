@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit </title>
+</head>
+<body>
+
+<h2>Edit </h2>
+
+<form action="/update/{{ task[0] }}" method="post">
+    <input type="text" name="task" value="{{ task[1] }}" required>
+    <button type="submit">Update</button>
+</form>
+
+<br>
+<a href="/">Back</a>
+
+</body>
+</html>
